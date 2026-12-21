@@ -1,0 +1,11 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>داشبورد عمر - ربط إنستقرام</title>
+<style>body{font-family:system-ui,sans-serif;background:#0e0e10;color:#eee;max-width:640px;margin:60px auto;padding:0 20px;line-height:1.7;text-align:center}a{color:#ff7a1a}</style></head>
+<body><h1 id="h">لحظة… ⏳</h1><p id="msg">نرجّعك للداشبورد</p>
+<script>
+// يرجّع الكود للداشبورد اللي على البي سي (localhost أو عنوان الشبكة الداخلية فقط)
+var p=new URLSearchParams(location.search),c=p.get('code'),s=p.get('state')||'';
+var m=s.match(/^dash_([a-f0-9]{6,32})_((?:localhost|127\.0\.0\.1|192\.168\.\d{1,3}\.\d{1,3}|10\.\d{1,3}\.\d{1,3}\.\d{1,3}|172\.(?:1[6-9]|2\d|3[01])\.\d{1,3}\.\d{1,3}):\d{2,5})$/);
+if(!c){document.getElementById('h').textContent='ما تم الربط';document.getElementById('msg').textContent=(p.get('error_description')||p.get('error_message')||p.get('error')||'ما فيه كود');}
+else if(!m){document.getElementById('h').textContent='رابط غريب';document.getElementById('msg').textContent='هذا الرابط مو من الداشبورد.';}
+else{location.replace('http://'+m[2]+'/ig/callback?code='+encodeURIComponent(c)+'&state='+encodeURIComponent(s));}
+</script></body></html>
